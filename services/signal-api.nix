@@ -2,7 +2,7 @@
 
 {
   virtualisation.oci-containers.containers.signal-api = {
-    image = "docker.io/bbernhard/signal-cli-rest-api:0.101@sha256:2cf09d66a86fdd210e42ee91662216364acc27da1163a8c44167a77ea3a6559a";
+    image = "docker.io/bbernhard/signal-cli-rest-api:0.102@sha256:6b35b3527459aec9c459398de33f4f229239b3f17b0989d4bceb5191ad71fca9";
     environment = {
       MODE = "native";
     };
