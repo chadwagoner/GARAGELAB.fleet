@@ -12,6 +12,7 @@
       GAMEMODE = "creative";
       # ONLINE_MODE = "false";
       SERVER_PORT = "19132";
+      TRANSPORT = "nethernet";
     };
     extraOptions = [
       "--memory=8g"
