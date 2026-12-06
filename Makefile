@@ -31,9 +31,32 @@ export XDG_CACHE_HOME
 	remote-backup-files remote-backup-download remote-backup-check \
 	remote-backup-check-data remote-backup-maintenance remote-reboot
 
+# @section GENERAL
 help: ## Show available targets.
-	@awk 'BEGIN { FS = ":.*## " } /^[a-zA-Z0-9_.-]+:.*## / { printf "  %-22s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
+	@color=; if [ -t 1 ] && [ -z "$$NO_COLOR" ]; then color=1; fi; \
+	awk -v color="$$color" ' \
+		/^# @section / { section = substr($$0, 12); next } \
+		/^[a-zA-Z0-9_.-]+:.*## / { \
+			name = $$1; sub(/:.*/, "", name); \
+			desc = $$0; sub(/^[^#]*## /, "", desc); \
+			if (!(section in seen)) { seen[section] = 1; order[++groups] = section } \
+			count[section]++; names[section, count[section]] = name; descriptions[section, count[section]] = desc; \
+			if (length(name) > width) width = length(name); \
+		} \
+		END { \
+			if (color) printf "\033[1mGARAGELAB.fleet\033[0m\n"; else print "GARAGELAB.fleet"; \
+			print "Usage: make <target> [HOST=cobra] [REMOTE=cobra]\n"; \
+			for (g = 1; g <= groups; g++) { \
+				s = order[g]; if (color) printf "\033[1m%s\033[0m\n", s; else print s; \
+				for (i = 1; i <= count[s]; i++) { \
+					if (color) printf "  \033[36m%-*s\033[0m  %s\n", width, names[s, i], descriptions[s, i]; \
+					else printf "  %-*s  %s\n", width, names[s, i], descriptions[s, i]; \
+				} \
+				if (g < groups) print ""; \
+			} \
+		}' $(MAKEFILE_LIST)
 
+# @section GIT
 git-cleanup-preview: ## Fetch, prune, and list local branches whose upstream is gone.
 	@git fetch --prune
 	@git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads | \
@@ -50,6 +73,7 @@ git-cleanup: ## Fetch, prune, and delete local branches whose upstream is gone.
 git-pr-create: ## Create a pull request against main using commit metadata.
 	@gh pr create --base main --fill
 
+# @section LOCAL NIX
 nix-info: ## Show the local CPU, Nix version, and configured Nix system.
 	@printf 'CPU:        %s\n' "$$(uname -m)"
 	@printf 'Nix:        %s\n' "$$($(NIX) --version)"
@@ -77,6 +101,7 @@ nix-check: nix-parse ## Run flake checks without building Linux outputs.
 nix-update: ## Update flake inputs and flake.lock.
 	@$(NIX) $(NIX_FLAGS) flake update --flake "$(FLAKE)"
 
+# @section SECRETS
 agenix-edit: ## Edit an age secret (AGE_FILE=path/to/secret.age).
 	@if [ -z "$(AGE_FILE)" ]; then \
 		printf 'Usage: make agenix-edit AGE_FILE=path/to/secret.age\n' >&2; \
@@ -100,6 +125,7 @@ agenix-rekey: ## Re-encrypt all secrets or one AGE_FILE (optional AGENIX_IDENTIT
 			$(NIX) $(NIX_FLAGS) run "$(AGENIX_FLAKE)" -- -r "$$@"; \
 		fi
 
+# @section REMOTE DEPLOYMENT
 remote-build: ## Build the selected configuration on the NixOS host.
 	@ssh $(REMOTE_TTY) "$(REMOTE)" sudo nixos-rebuild build \
 		--flake "$(REMOTE_FLAKE)#$(HOST)" --refresh
@@ -123,6 +149,7 @@ remote-activation-logs: ## Follow only the detached activation's journal (Ctrl-C
 remote-activation-clear: ## Clear a completed/failed activation; refuse running or queued work.
 	@sh scripts/remote-activation.sh clear $(call shell_quote,$(REMOTE)) '' $(REMOTE_TTY)
 
+# @section REMOTE STATUS
 remote-status: ## Show failed systemd units and recent boot errors on the NixOS host.
 	@ssh "$(REMOTE)" 'systemctl --failed; journalctl -b -p err..alert --no-pager -n 50'
 
@@ -145,6 +172,7 @@ remote-container-services: ## Show systemd status for all Podman container servi
 remote-containers: ## List all Podman containers, including stopped containers.
 	@ssh "$(REMOTE)" 'sudo podman container ls --all --format "table {{.ID}}\t{{.Names}}\t{{.Status}}\t{{.Ports}}"'
 
+# @section BACKUPS
 remote-backup-prepare: ## Ensure the remote host's hostname backup directory exists.
 	@ssh "$(REMOTE)" sudo systemctl start fleet-container-volume-backup-prepare.service
 
@@ -223,5 +251,6 @@ remote-backup-check-data: ## Check repository integrity and read all stored data
 remote-backup-maintenance: ## Apply retention, prune old data, and check the repository.
 	@ssh "$(REMOTE)" sudo systemctl start fleet-container-volume-backup-maintenance.service
 
+# @section REMOTE STATUS
 remote-reboot: ## Reboot the NixOS host.
 	@ssh "$(REMOTE)" sudo shutdown -r now
