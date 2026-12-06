@@ -25,6 +25,14 @@ in
 
   virtualisation.containers.containersConf.settings.network.dns_bind_port = 1153;
 
+  # Podman 6 redirects container DNS to dns_bind_port before INPUT filtering.
+  # NixOS's built-in Podman DNS allowance only opens port 53.
+  networking.firewall.interfaces =
+    lib.genAttrs config.virtualisation.podman.dns.interfaces (_: {
+      allowedTCPPorts = [ config.virtualisation.containers.containersConf.settings.network.dns_bind_port ];
+      allowedUDPPorts = [ config.virtualisation.containers.containersConf.settings.network.dns_bind_port ];
+    });
+
   systemd.services = {
     podman-network-proxy = {
       description = "Create the proxy Podman network";
