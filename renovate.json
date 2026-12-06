@@ -73,6 +73,16 @@
       "allowedVersions": "/^v?[01]\\.\\d+\\.[1-9]\\d*$/"
     },
     {
+      "description": "Track only stable Tracearr supervised release tags",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/connorgallopo/tracearr"
+      ],
+      "versioning": "regex:^supervised-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    },
+    {
       "description": "Manually update the private Fastmail meeting nudger image",
       "matchDatasources": [
         "docker"
