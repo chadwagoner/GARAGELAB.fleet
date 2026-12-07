@@ -29,7 +29,7 @@ in
     };
 
     virtualisation.oci-containers.containers.fastmail-icloud-sync = {
-      image = "ghcr.io/chadwagoner/fastmail-icloud-sync:2026.12.2";
+      image = "ghcr.io/chadwagoner/fastmail-icloud-sync:2026.12.4";
       login = lib.mkIf (cfg.registryPasswordFile != null) {
         registry = "ghcr.io";
         username = "chadwagoner";
@@ -41,6 +41,8 @@ in
       environment = {
         DATABASE_PATH = "/data/sync.sqlite3";
         DRY_RUN = lib.boolToString cfg.dryRun;
+        SCHEDULE_TIME = "08:00";
+        TZ = "America/Indiana/Indianapolis";
       };
       cmd = [ "--loop" ] ++ lib.optional cfg.dryRun "--dry-run";
       volumes = [ "fastmail-icloud-sync.data:/data" ];
