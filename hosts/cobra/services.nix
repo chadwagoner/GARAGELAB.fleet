@@ -28,5 +28,6 @@
     # ../../services/tunarr.nix
     # GAME SERVERS
     ../../services/minecraft-server.nix
+    # ../../services/satisfactory-server.nix
   ];
 }
