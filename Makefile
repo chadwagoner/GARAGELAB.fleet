@@ -120,7 +120,7 @@ agenix-rekey: ## Re-encrypt all secrets or one AGE_FILE (optional AGENIX_IDENTIT
 			set -- -i "$(AGENIX_IDENTITY)"; \
 		fi; \
 		if [ -n "$(AGE_FILE)" ]; then \
-			EDITOR=true $(NIX) $(NIX_FLAGS) run "$(AGENIX_FLAKE)" -- -e "$(AGE_FILE)" "$$@"; \
+			EDITOR=: $(NIX) $(NIX_FLAGS) run "$(AGENIX_FLAKE)" -- -e "$(AGE_FILE)" "$$@"; \
 		else \
 			$(NIX) $(NIX_FLAGS) run "$(AGENIX_FLAKE)" -- -r "$$@"; \
 		fi

@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 
 {
   imports = [
@@ -10,6 +10,7 @@
     ../../services/cleanuparr.nix
     ../../services/cookcli.nix
     ../../services/docktail.nix
+    ../../services/fastmail-icloud-sync.nix
     ../../services/homarr.nix
     ../../services/home-assistant.nix
     ../../services/home-assistant-matter.nix
@@ -30,4 +31,17 @@
     ../../services/minecraft-server.nix
     # ../../services/satisfactory-server.nix
   ];
+
+  age.secrets.github-pat = {
+    file = ../../secrets/github-pat.age;
+    owner = "root";
+    group = "root";
+    mode = "0400";
+  };
+
+  fleet.service.fastmail-icloud-sync = {
+    enable = true;
+    dryRun = true;
+    registryPasswordFile = config.age.secrets.github-pat.path;
+  };
 }

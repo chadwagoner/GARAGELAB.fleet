@@ -8,6 +8,11 @@ in {
   # ------------------------------------------------------------
   # HOST SPECIFIC
   # ------------------------------------------------------------
+  "cobra-fastmail-icloud-sync-env.age".publicKeys = [
+    admin
+    cobra
+  ];
+
   "edge-6201-fastmail-meeting-nudger-env.age".publicKeys = [
     admin
     edge-6201
@@ -38,6 +43,7 @@ in {
   # ------------------------------------------------------------
   "github-pat.age".publicKeys = [
     admin
+    cobra
     edge-6201
   ];
 

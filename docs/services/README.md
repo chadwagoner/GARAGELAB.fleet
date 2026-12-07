@@ -16,6 +16,7 @@ sends logs to journald, and starts the container at boot by default.
 - [Apprise API and Signal CLI REST API](apprise-signal.md)
 - [Beszel](beszel.md)
 - [Container-volume backups](container-volume-backups.md)
+- [Fastmail to iCloud sync](fastmail-icloud-sync.md)
 - [Fastmail Meeting Nudger](fastmail-meeting-nudger.md)
 - [Pocket ID](pocket-id.md)
 - [Satisfactory dedicated server](satisfactory-server.md)
