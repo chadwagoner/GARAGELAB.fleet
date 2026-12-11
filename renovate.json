@@ -83,12 +83,13 @@
       "versioning": "regex:^supervised-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
     },
     {
-      "description": "Manually update the private Fastmail meeting nudger image",
+      "description": "Manually update the private Fastmail container images",
       "matchDatasources": [
         "docker"
       ],
       "matchPackageNames": [
-        "ghcr.io/chadwagoner/fastmail-meeting-nudger"
+        "ghcr.io/chadwagoner/fastmail-meeting-nudger",
+        "ghcr.io/chadwagoner/fastmail-icloud-sync"
       ],
       "enabled": false
     },
