@@ -41,7 +41,7 @@
 
   fleet.service.fastmail-icloud-sync = {
     enable = true;
-    dryRun = true;
+    dryRun = false;
     registryPasswordFile = config.age.secrets.github-pat.path;
   };
 }
