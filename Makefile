@@ -26,7 +26,7 @@ export XDG_CACHE_HOME
 	git-cleanup-preview git-cleanup git-pr-create \
 	nix-info nix-config-check nix-parse nix-show nix-eval nix-check nix-update agenix-edit agenix-rekey \
 	remote-build remote-dry-activate remote-test remote-switch remote-switch-status remote-switch-logs remote-switch-clear remote-status remote-auto-upgrade-status \
-	remote-container-services remote-containers \
+	remote-container-services remote-containers remote-container-logs \
 	remote-backup-prepare remote-backup remote-backup-status remote-backup-list \
 	remote-backup-files remote-backup-download remote-backup-check \
 	remote-backup-check-data remote-backup-maintenance remote-reboot
@@ -171,6 +171,15 @@ remote-container-services: ## Show systemd status for all Podman container servi
 
 remote-containers: ## List all Podman containers, including stopped containers.
 	@ssh "$(REMOTE)" 'sudo podman container ls --all --format "table {{.ID}}\t{{.Names}}\t{{.Status}}\t{{.Ports}}"'
+
+remote-container-logs: ## Show the last 100 log lines for CONTAINER=name.
+	@container=$(call shell_quote,$(CONTAINER)); \
+	case "$$container" in \
+		''|*[!a-zA-Z0-9_.-]*|[-._]*) \
+			printf 'Usage: make remote-container-logs CONTAINER=name [HOST=cobra] [REMOTE=ssh-target]\n' >&2; \
+			exit 2 ;; \
+	esac; \
+	ssh "$(REMOTE)" "sudo podman logs --tail 100 -- $$container"
 
 # @section BACKUPS
 remote-backup-prepare: ## Ensure the remote host's hostname backup directory exists.
