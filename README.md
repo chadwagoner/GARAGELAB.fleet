@@ -58,19 +58,19 @@ Remote targets use the repository's default GitHub branch unless
 `remote-test` activates the result until reboot; `remote-switch` makes it the
 boot default. Both queue a detached system service, so activation continues if
 SSH disconnects during network or Tailscale restarts. A successful launch is
-not a successful deployment: reconnect and run `make remote-activation-status`
+not a successful deployment: reconnect and run `make remote-switch-status`
 with the same `HOST`/`REMOTE`. Completion is `active (exited)` with a successful
-exit status of zero. Use `make remote-activation-logs` to follow its journal;
+exit status of zero. Use `make remote-switch-logs` to follow its journal;
 Ctrl-C only stops the log viewer.
 
-`remote-activation-status` also reports whether a reboot is required by comparing
+`remote-switch-status` also reports whether a reboot is required by comparing
 the booted kernel, kernel modules, and initrd against the installed system profile.
 It lists changed boot components and still reports reboot status if the activation
 unit has been cleared. Missing boot information is reported as unknown. This check
 does not reboot the host or detect every application-specific restart requirement.
 
 The retained `fleet-remote-activation.service` prevents overlapping activations.
-After inspecting a completed result, run `make remote-activation-clear` with the
+After inspecting a completed result, run `make remote-switch-clear` with the
 same `HOST`/`REMOTE` before the next activation. This clears completed or failed
 results, refuses running or queued activations, and is harmless if no unit exists.
 Results remain available until the unit is cleared or the host reboots; the

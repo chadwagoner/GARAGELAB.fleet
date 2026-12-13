@@ -53,7 +53,7 @@ class RemoteActivationTest(unittest.TestCase):
         result = self.invoke("remote-switch")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("deployment result is not yet known", result.stdout)
-        self.assertIn("make remote-activation-clear", result.stdout)
+        self.assertIn("make remote-switch-clear", result.stdout)
         self.assertIn("Clear refuses running or queued work", result.stdout)
 
     def test_test(self):
@@ -96,7 +96,7 @@ class RemoteActivationClearTest(unittest.TestCase):
                        STATE=f"LoadState=loaded\nActiveState={active}\nSubState={sub}\n"
                              f"Result={result}\nExecMainCode={code}\nExecMainStatus={status}\nJob={job}")
             proc = subprocess.run(
-                ["make", "-s", "remote-activation-clear", "HOST=cobra",
+                ["make", "-s", "remote-switch-clear", "HOST=cobra",
                  "REMOTE=admin@host'quoted", "REMOTE_TTY=-T -o BatchMode=yes"],
                 cwd=ROOT, env=env, text=True, capture_output=True)
             self.assertEqual((path / "ssh.args").read_text().splitlines(),

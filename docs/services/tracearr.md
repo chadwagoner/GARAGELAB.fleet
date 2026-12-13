@@ -30,7 +30,7 @@ Commit and push the configuration, then use the normal Cobra deployment:
 make remote-build HOST=cobra
 make remote-dry-activate HOST=cobra
 make remote-test HOST=cobra
-make remote-activation-status HOST=cobra
+make remote-switch-status HOST=cobra
 ```
 
 Verify the activation succeeded before clearing it and doing a persistent

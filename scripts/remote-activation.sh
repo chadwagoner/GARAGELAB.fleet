@@ -26,9 +26,9 @@ quote() {
 command="sudo systemd-run --system --no-block --unit=fleet-remote-activation.service --property=Type=exec --property=RemainAfterExit=yes --property=StandardOutput=journal --property=StandardError=journal --setenv=PATH=/run/wrappers/bin:/run/current-system/sw/bin:/nix/var/nix/profiles/default/bin --setenv=HOME=/root -- /run/current-system/sw/bin/nixos-rebuild $action --flake $(quote "$flake") --refresh"
 printf '%s\n' \
 	'Activation unit: fleet-remote-activation.service (retained to prevent overlapping activations).' \
-	'After reconnecting, use make remote-activation-status and make remote-activation-logs with the same REMOTE.' \
+	'After reconnecting, use make remote-switch-status and make remote-switch-logs with the same REMOTE.' \
 	'Queued does NOT mean deployed: verify active (exited), successful exit status, and the journal.' \
-	'Before another activation, inspect the result, then use make remote-activation-clear with the same HOST/REMOTE.' \
+	'Before another activation, inspect the result, then use make remote-switch-clear with the same HOST/REMOTE.' \
 	'Clear refuses running or queued work; do not concurrently launch or manage this unit while clearing.'
 if ssh "$@" "$remote" "$command"; then
 	printf '%s\n' 'Launch request accepted; deployment result is not yet known.'
