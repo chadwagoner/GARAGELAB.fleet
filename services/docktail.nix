@@ -19,7 +19,7 @@ in
     };
 
     virtualisation.oci-containers.containers.docktail = {
-      image = "ghcr.io/marvinvr/docktail:1.8.7@sha256:70d50c6167dc463687402e8a7d2833dd583862dfeab0b398fc92bf166a924da8";
+      image = "ghcr.io/marvinvr/docktail:1.9.3@sha256:4f940e1781c8c2d77e3d0b4ec7b8b0d2bccf3793fb0e4fecadac21d0906b86c3";
       environment = {
         TAILSCALE_OAUTH_CLIENT_ID = "kYaEDocmEv11CNTRL";
       } // lib.optionalAttrs (cfg.ignoredServiceNames != [ ]) {
