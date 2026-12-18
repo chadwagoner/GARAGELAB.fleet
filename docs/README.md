@@ -15,6 +15,7 @@ Service-specific guides:
 - [Beszel](services/beszel.md)
 - [Container-volume backups](services/container-volume-backups.md)
 - [Pocket ID](services/pocket-id.md)
+- [Vaultwarden](services/vaultwarden.md)
 
 The root [`README.md`](../README.md) remains the command reference. The guides
 in this directory explain when to use those commands and how to verify the

@@ -21,6 +21,7 @@ sends logs to journald, and starts the container at boot by default.
 - [Pocket ID](pocket-id.md)
 - [Satisfactory dedicated server](satisfactory-server.md)
 - [Tracearr](tracearr.md)
+- [Vaultwarden](vaultwarden.md)
 - [Home Assistant Zigbee2MQTT](zigbee2mqtt.md)
 
 ## Service skeleton

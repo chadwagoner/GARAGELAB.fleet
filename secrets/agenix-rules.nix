@@ -64,6 +64,11 @@ in {
     cobra
   ];
 
+  "vaultwarden-env.age".publicKeys = [
+    admin
+    cobra
+  ];
+
   "tailscale-oauth.age".publicKeys = [
     admin
     cobra

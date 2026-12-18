@@ -27,6 +27,7 @@
     ../../services/sonarr.nix
     ../../services/tracearr.nix
     # ../../services/tunarr.nix
+    ../../services/vaultwarden.nix
     # GAME SERVERS
     ../../services/minecraft-server.nix
     # ../../services/satisfactory-server.nix
