@@ -2,7 +2,7 @@
 
 {
   virtualisation.oci-containers.containers.actual-budget = {
-    image = "docker.io/actualbudget/actual-server:26.10.0@sha256:24645e971da6bb1a1f953d6859e307a0b29be1e8b4130a35b3220c209b5b860c";
+    image = "docker.io/actualbudget/actual-server:26.12.0@sha256:8d54b6672b0f006b24280899baa16feb84f68b4e79b14040aaaed4227ebe3316";
     labels = {
       "docktail.service.enable" = "true";
       "docktail.service.name" = "actual";

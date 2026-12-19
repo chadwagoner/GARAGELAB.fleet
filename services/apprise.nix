@@ -2,7 +2,7 @@
 
 {
   virtualisation.oci-containers.containers.apprise = {
-    image = "docker.io/caronc/apprise:2.0.2@sha256:6ae97e24b3447f85f725a03ba73c6dc3a5f4b99f4273ac126de2d9b5ed6205d5";
+    image = "docker.io/caronc/apprise:2.4.0@sha256:f45f635d939ec647b5f99a410020ee8fc17eea122290137072d3b5825af0703f";
     environment = {
       APPRISE_STATEFUL_MODE = "simple";
       APPRISE_WORKER_COUNT = "4";
