@@ -2,7 +2,7 @@
 
 {
   virtualisation.oci-containers.containers.nzbget = {
-    image = "ghcr.io/linuxserver/nzbget:26.3.20261212@sha256:cb1044e2ae4ba95dd2f2b26b5501ee308880ec9ce94240b51110752e82106977";
+    image = "ghcr.io/linuxserver/nzbget:26.3.20261218@sha256:e9e77ee1f651ed67d1b05dac6dbbac0e07ef59d0fde0a18b82f11ca5475bcd47";
     environment = {
       PGID = "100";
       PUID = "1000";
