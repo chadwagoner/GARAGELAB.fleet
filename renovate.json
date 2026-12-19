@@ -31,9 +31,9 @@
   "timezone": "America/Indiana/Indianapolis",
   "packageRules": [
     {
-      "description": "Skip releases whose final version component is zero, including tags with suffixes",
+      "description": "Skip Home Assistant releases whose final version component is zero, including tags with suffixes",
       "matchPackageNames": [
-        "*"
+        "ghcr.io/home-assistant/home-assistant"
       ],
       "allowedVersions": "!/\\.0(?:[-+]|$)/"
     },
@@ -64,13 +64,6 @@
       "automerge": false,
       "groupName": "Container images",
       "separateMajorMinor": false
-    },
-    {
-      "description": "Allow Pulsarr 0.x and 1.x release tags with a nonzero patch",
-      "matchDepNames": [
-        "docker.io/lakker/pulsarr"
-      ],
-      "allowedVersions": "/^v?[01]\\.\\d+\\.[1-9]\\d*$/"
     },
     {
       "description": "Track only stable Tracearr supervised release tags",
