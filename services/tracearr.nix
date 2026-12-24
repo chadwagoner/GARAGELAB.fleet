@@ -2,7 +2,7 @@
 
 {
   virtualisation.oci-containers.containers.tracearr = {
-    image = "ghcr.io/connorgallopo/tracearr:supervised-3.3.3@sha256:b335f73684539fc33adb94eb08a6ef524e305a14eaaf79d4cb165dadd781ce3d";
+    image = "ghcr.io/connorgallopo/tracearr:supervised-3.4.0@sha256:e9dd7b0c336fb4c3a159b7e89304aba23690d2d8906fb0c591513fe03ebc0743";
     environment = {
       TZ = config.time.timeZone;
       LOG_LEVEL = "info";
