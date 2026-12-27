@@ -7,7 +7,7 @@ let
 in
 {
   virtualisation.oci-containers.containers.reelforge = {
-    image = "ghcr.io/chadwagoner/reelforge:0.1.0@sha256:c8428f7e65553f8429b7c4aeced8eb9c251daeb30f66f962141504ed1ba61fab";
+    image = "ghcr.io/chadwagoner/reelforge:0.1.1@sha256:ce866fd0c09977c102af7e52101d816370bde9c1e838357b38b7386ec5626dbb";
     login = {
       registry = "ghcr.io";
       username = "chadwagoner";
