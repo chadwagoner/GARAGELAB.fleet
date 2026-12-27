@@ -10,7 +10,7 @@ in
   systemd.tmpfiles.rules = [ "d ${scratch} 0700 1000 100 -" ];
 
   virtualisation.oci-containers.containers.reelforge = {
-    image = "ghcr.io/chadwagoner/reelforge:0.2.1@sha256:1c3527d339a15c49d01bf23129f5624bff017c7ad5c9f020b879979ac07b3f94";
+    image = "ghcr.io/chadwagoner/reelforge:0.2.2@sha256:82bf5bd30961e3779661b7e3f3ef8f0616afdb3c7c3975f46e2bcee4efba3a02";
     login = {
       registry = "ghcr.io";
       username = "chadwagoner";
