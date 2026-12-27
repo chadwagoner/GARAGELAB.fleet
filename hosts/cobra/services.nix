@@ -23,6 +23,7 @@
     ../../services/prowlarr.nix
     ../../services/pulsarr.nix
     ../../services/radarr.nix
+    ../../services/reelforge.nix
     ../../services/signal-api.nix
     ../../services/sonarr.nix
     ../../services/tracearr.nix
