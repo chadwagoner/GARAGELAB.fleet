@@ -1,10 +1,17 @@
 # ReelForge on Cobra
 
-This is a read-only TV inventory, not a transcoder. It uses the existing GHCR
+This service inventories TV and can encode manually selected episodes to local
+scratch. It uses the existing GHCR
 read credential, proxy network and Docktail HTTPS service `reelforge`.
 No host port is published. Only the TV subdirectory of the configured media
 export is bound, read-only. The service checks that export before startup.
-The Intel render device is for initialization diagnostics, not encoding.
+The Intel render device supports diagnostics and one QSV worker. Nothing is
+queued on deployment. Only authenticated users can preview and queue jobs.
+
+Local `/var/lib/reelforge-scratch` maps to `/scratch`. It is not a named
+volume or part of the container-volume backup. Monitor free space and inspect
+retained job directories manually. Scratch is not a backup. The application
+does not replace media or publish outputs. Pause dispatch before maintenance.
 
 Sign in as `admin` and choose **Scan library**. Obtain the generated password
 privately from the host; do not paste it into a ticket or CI log:
@@ -22,6 +29,6 @@ ssh cobra 'systemctl is-active podman-reelforge; sudo podman logs --tail 20 reel
 ssh cobra 'sudo podman inspect reelforge --format "{{range .Mounts}}{{.Destination}} RW={{.RW}} {{end}}"'
 ```
 
-Expect `/media/tv RW=false` and `/config RW=true`. Unavailable or empty
+Expect `/media/tv RW=false`, `/scratch RW=true` and `/config RW=true`. Unavailable or empty
 libraries do not replace the last good inventory. For rollback, revert the
 service import and redeploy, keeping the named volume for future use.
