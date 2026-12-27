@@ -4,10 +4,13 @@ let
   media = config.fleet.nfs.mounts.media;
   tv = "${media.mountPoint}/tv";
   render = "/dev/dri/renderD128";
+  scratch = "/var/lib/reelforge-scratch";
 in
 {
+  systemd.tmpfiles.rules = [ "d ${scratch} 0700 1000 100 -" ];
+
   virtualisation.oci-containers.containers.reelforge = {
-    image = "ghcr.io/chadwagoner/reelforge:0.1.1@sha256:ce866fd0c09977c102af7e52101d816370bde9c1e838357b38b7386ec5626dbb";
+    image = "ghcr.io/chadwagoner/reelforge:0.2.0@sha256:ff0895d08fd73bb515d87d5b5ba4e904164e3839b8e64b3f08999ef9f811f8db";
     login = {
       registry = "ghcr.io";
       username = "chadwagoner";
@@ -27,6 +30,7 @@ in
     };
     volumes = [
       "reelforge-config:/config:U"
+      "${scratch}:/scratch:rw,nosuid,nodev,noexec"
       "${tv}:/media/tv:ro"
     ];
     extraOptions = [
@@ -55,6 +59,9 @@ in
     preStart = lib.mkBefore ''
       test -d ${lib.escapeShellArg tv}
       test ! -L ${lib.escapeShellArg tv}
+      test -d ${scratch}
+      test ! -L ${scratch}
+      ${pkgs.util-linux}/bin/findmnt -n -t ext4,xfs,btrfs -T ${scratch} >/dev/null
       ${pkgs.util-linux}/bin/findmnt -n -t nfs,nfs4 \
         -S ${lib.escapeShellArg "${media.server}:${media.export}"} \
         -T ${lib.escapeShellArg tv} >/dev/null
