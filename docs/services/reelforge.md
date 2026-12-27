@@ -5,13 +5,15 @@ scratch. It uses the existing GHCR
 read credential, proxy network and Docktail HTTPS service `reelforge`.
 No host port is published. Only the TV subdirectory of the configured media
 export is bound, read-only. The service checks that export before startup.
-The Intel render device supports diagnostics and one QSV worker. Nothing is
-queued on deployment. Only authenticated users can preview and queue jobs.
+The Intel render device supports diagnostics and up to two QSV workers.
+The default is one. Check playback headroom before changing this persisted
+setting. Only authenticated users can preview and queue jobs.
 
 Local `/var/lib/reelforge-scratch` maps to `/scratch`. It is not a named
 volume or part of the container-volume backup. Monitor free space and inspect
 retained job directories manually. Scratch is not a backup. The application
-does not replace media or publish outputs. Pause dispatch before maintenance.
+does not replace media or publish outputs. Before maintenance, pause dispatch
+and let running jobs finish. On restart, pending jobs wait for manual resume.
 
 Sign in as `admin` and choose **Scan library**. Obtain the generated password
 privately from the host; do not paste it into a ticket or CI log:
