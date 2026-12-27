@@ -11,9 +11,11 @@ setting. Only authenticated users can preview and queue jobs.
 
 Local `/var/lib/reelforge-scratch` maps to `/scratch`. It is not a named
 volume or part of the container-volume backup. Monitor free space and inspect
-retained job directories manually. Scratch is not a backup. The application
-does not replace media or publish outputs. Before maintenance, pause dispatch
-and let running jobs finish. On restart, pending jobs wait for manual resume.
+retained job directories manually. Scratch is not a backup. Authenticated users
+can compare private clips and stills, record decisions and explicitly delete a
+rejected scratch copy. Approval does not replace media. Before maintenance,
+pause dispatch and let encodes and review checks finish. On restart, pending
+encodes wait for manual resume and interrupted checks need to be run again.
 
 Sign in as `admin` and choose **Scan library**. Obtain the generated password
 privately from the host; do not paste it into a ticket or CI log:
