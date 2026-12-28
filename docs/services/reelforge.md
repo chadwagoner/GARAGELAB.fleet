@@ -1,4 +1,23 @@
-# ReelForge on Cobra
+# Forge on Cobra
+
+The dashboard is named Forge. The `reelforge` service name, URL, image path
+and storage identifiers are unchanged.
+
+## v1.0 production handoff (not Cobra)
+
+Do not copy the pilot module unchanged to a different production host.
+
+- [ ] Use `docktail.service.name = "forge"`, container `forge`, systemd unit
+  `podman-forge.service`, volume `forge-config` and `/var/lib/forge-scratch`.
+- [ ] Verify the private `ghcr.io/chadwagoner/forge` package and pin a tested
+  digest before changing the image path. Keep the old pin for rollback.
+- [ ] Use separate local state. If migrating, stop writers, back up first and
+  verify the restored inventory and scratch records before resuming dispatch.
+- [ ] Check private HTTPS and authentication, read-only TV, QSV, backup coverage,
+  monitoring and dashboard links. Record the host, URL, revision, digest,
+  verification date and rollback procedure in the deployment record.
+
+## Pilot configuration
 
 This service inventories TV and can encode manually selected episodes to local
 scratch. It uses the existing GHCR

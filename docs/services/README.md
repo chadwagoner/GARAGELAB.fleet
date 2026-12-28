@@ -19,7 +19,7 @@ sends logs to journald, and starts the container at boot by default.
 - [Fastmail to iCloud sync](fastmail-icloud-sync.md)
 - [Fastmail Meeting Nudger](fastmail-meeting-nudger.md)
 - [Pocket ID](pocket-id.md)
-- [ReelForge TV inventory](reelforge.md)
+- [Forge TV inventory](reelforge.md)
 - [Satisfactory dedicated server](satisfactory-server.md)
 - [Tracearr](tracearr.md)
 - [Vaultwarden](vaultwarden.md)
