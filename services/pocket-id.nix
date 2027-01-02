@@ -12,7 +12,7 @@ in
   };
 
   virtualisation.oci-containers.containers.id = {
-    image = "ghcr.io/pocket-id/pocket-id:v3.4.0@sha256:a8ea109244b62dec1384f70715ba6a9b1a3a155f86c6bcf8792a08915f85611d";
+    image = "ghcr.io/pocket-id/pocket-id:v3.6.0@sha256:ac9641f9d6edf9f98f02aa946706206fea63ffe18e8d7c05fe142c8f03b9de21";
     environment = {
       ANALYTICS_DISABLED = "true";
       APP_URL = "https://id.${config.fleet.tailscale.magicDnsSuffix}";

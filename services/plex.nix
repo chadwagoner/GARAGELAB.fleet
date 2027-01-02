@@ -2,7 +2,7 @@
 
 {
   virtualisation.oci-containers.containers.plex = {
-    image = "ghcr.io/linuxserver/plex:1.43.6@sha256:67a0607a3f48c68bc88d6be7973b23cda4ee83abea72b62e9a234c9e14d6b0df";
+    image = "ghcr.io/linuxserver/plex:1.43.6@sha256:61b02a5581f539c418fd3aea890852ca35609ca8f47dba84283586cc168a1292";
     networks = [ "host" ];
     devices = [ "/dev/dri:/dev/dri" ];
     environment = {
