@@ -2,7 +2,7 @@
 
 {
   virtualisation.oci-containers.containers.adguard = {
-    image = "docker.io/adguard/adguardhome:v1.0.2@sha256:bf07bd1fcdc47c4b5878897442d77ff8ed103de9cbe65c6b1d868829bf86d152";
+    image = "docker.io/adguard/adguardhome:v1.0.3@sha256:3b4649c9b1488ba0f4aca57c9a054bf70af1d712d34accd061c7d6fb7e450eb5";
     networks = [ "host" ];
     volumes = [
       "/etc/localtime:/etc/localtime:ro"

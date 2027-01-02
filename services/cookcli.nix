@@ -2,7 +2,7 @@
 
 {
   virtualisation.oci-containers.containers.cookcli = {
-    image = "ghcr.io/cooklang/cookcli:0.43.1@sha256:87b4f1fff15a4bcbcf4f96a44a183cfc9eea3a9f16f4d257e80e44e71da3dd89";
+    image = "ghcr.io/cooklang/cookcli:0.45.0@sha256:27797c145a81700ec2978994caf9e122669a70b6eac4e0b31e3c925ca10a839e";
     environment = {
       COOK_CONFIG_DIR = "/config";
       COOK_CORS_ORIGIN = "https://cook.${config.fleet.tailscale.magicDnsSuffix},http://cook.${config.fleet.tailscale.magicDnsSuffix}";

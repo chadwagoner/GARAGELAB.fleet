@@ -2,7 +2,7 @@
 
 {
   virtualisation.oci-containers.containers.minecraft-server = {
-    image = "docker.io/itzg/minecraft-bedrock-server:2026.12.1@sha256:d2668e5f2fc1ecbc7e58d3d1423905b96b244e9192124ed243137ba4c9ac0bf4";
+    image = "docker.io/itzg/minecraft-bedrock-server:2026.12.2@sha256:d69fe0e4e1af551fcf3191800d35e4417002e89c5c69da07a03ead9585f58ed3";
     environment = {
       ALLOW_CHEATS = "true";
       ALLOW_LIST = "false";
